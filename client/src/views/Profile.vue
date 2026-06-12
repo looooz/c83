@@ -279,18 +279,20 @@ onMounted(() => window.addEventListener('resize', () => chart?.resize()))
 }
 .info-item {
   padding: 10px 0;
-  border-bottom: 1px dashed #ebeef5;
+  border-bottom: 1px dashed var(--border-color);
+  transition: all 0.3s;
 }
 .info-item .label {
   display: inline-block;
   width: 80px;
-  color: #909399;
+  color: var(--text-placeholder);
   font-size: 13px;
 }
 .text-danger { color: #f56c6c; }
 .metric-card {
   padding: 20px;
   border-radius: 10px;
+  transition: background 0.3s;
 }
 .metric-label { font-size: 13px; opacity: 0.9; margin-bottom: 8px; }
 .metric-value { font-size: 28px; font-weight: 700; }
@@ -299,8 +301,16 @@ onMounted(() => window.addEventListener('resize', () => chart?.resize()))
   padding: 14px 10px;
   border-radius: 10px;
   text-align: center;
+  transition: background 0.3s;
 }
 .meal-name { font-size: 13px; font-weight: 600; margin-bottom: 6px; }
 .meal-cal { font-size: 18px; font-weight: 700; }
-.meal-ratio { font-size: 12px; color: #909399; }
+.meal-ratio { font-size: 12px; color: var(--text-placeholder); }
+
+:deep(.el-table th.el-table__cell) {
+  background: var(--table-header-bg);
+  color: var(--text-secondary);
+  font-weight: 600;
+  transition: background 0.3s;
+}
 </style>

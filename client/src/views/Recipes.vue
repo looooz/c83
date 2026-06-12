@@ -615,14 +615,16 @@ onBeforeUnmount(() => {
 <style scoped>
 .suggestion-section {
   background: linear-gradient(135deg, #fafbff 0%, #f0f9ff 100%);
+  transition: background 0.3s;
 }
 
 .tips-card {
-  background: #fff;
-  border: 1px solid #ebeef5;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
   border-radius: 12px;
   padding: 18px;
   margin-bottom: 18px;
+  transition: all 0.3s;
 }
 .tips-header {
   display: flex;
@@ -633,7 +635,7 @@ onBeforeUnmount(() => {
 .tips-title {
   font-size: 15px;
   font-weight: 600;
-  color: #303133;
+  color: var(--text-primary);
 }
 .tips-grid {
   display: grid;
@@ -645,15 +647,16 @@ onBeforeUnmount(() => {
   align-items: flex-start;
   gap: 10px;
   padding: 10px 12px;
-  background: #fafafa;
+  background: var(--bg-tertiary);
   border-radius: 8px;
-  border: 1px solid #f0f2f5;
+  border: 1px solid var(--border-color-light);
+  transition: all 0.3s;
 }
 .tip-num {
   min-width: 22px;
   height: 22px;
   background: linear-gradient(135deg, #409eff 0%, #66b1ff 100%);
-  color: #fff;
+  color: var(--bg-secondary);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -664,15 +667,16 @@ onBeforeUnmount(() => {
 }
 .tip-text {
   font-size: 13px;
-  color: #606266;
+  color: var(--text-secondary);
   line-height: 1.5;
 }
 
 .allocation-card {
-  background: #fff;
-  border: 1px solid #ebeef5;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
   border-radius: 12px;
   padding: 18px;
+  transition: all 0.3s;
 }
 .allocation-header {
   display: flex;
@@ -683,7 +687,7 @@ onBeforeUnmount(() => {
 .allocation-title {
   font-size: 15px;
   font-weight: 600;
-  color: #303133;
+  color: var(--text-primary);
 }
 .meal-allocation {
   display: flex;
@@ -703,26 +707,26 @@ onBeforeUnmount(() => {
 .ma-cal {
   font-size: 14px;
   font-weight: 600;
-  color: #303133;
+  color: var(--text-primary);
 }
 .ma-percent {
   margin-left: auto;
   font-size: 12px;
-  color: #909399;
-  background: #f5f7fa;
+  color: var(--text-placeholder);
+  background: var(--bg-primary);
   padding: 2px 8px;
   border-radius: 10px;
 }
 .ma-bar {
   height: 10px;
-  background: #f0f2f5;
+  background: var(--border-color-light);
   border-radius: 5px;
   overflow: hidden;
 }
 .ma-bar-fill {
   height: 100%;
   border-radius: 5px;
-  transition: width 0.4s ease;
+  transition: width 0.4s ease, background 0.3s;
 }
 .ma-bar-fill.breakfast {
   background: linear-gradient(90deg, #409eff 0%, #79bbff 100%);
@@ -738,11 +742,12 @@ onBeforeUnmount(() => {
 }
 
 .nutrition-card {
-  background: #fff;
-  border: 1px solid #ebeef5;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
   border-radius: 12px;
   padding: 18px;
   height: 100%;
+  transition: all 0.3s;
 }
 .nutrition-header {
   display: flex;
@@ -753,7 +758,7 @@ onBeforeUnmount(() => {
 .nutrition-title {
   font-size: 15px;
   font-weight: 600;
-  color: #303133;
+  color: var(--text-primary);
 }
 .pie-chart {
   height: 200px;
@@ -763,25 +768,25 @@ onBeforeUnmount(() => {
   justify-content: space-around;
   margin: 12px 0;
   padding: 12px 0;
-  border-top: 1px dashed #ebeef5;
-  border-bottom: 1px dashed #ebeef5;
+  border-top: 1px dashed var(--border-color);
+  border-bottom: 1px dashed var(--border-color);
 }
 .ns-item {
   text-align: center;
 }
 .ns-label {
   font-size: 12px;
-  color: #909399;
+  color: var(--text-placeholder);
   margin-bottom: 4px;
 }
 .ns-value {
   font-size: 18px;
   font-weight: 700;
-  color: #303133;
+  color: var(--text-primary);
 }
 .ns-ratio {
   font-size: 11px;
-  color: #909399;
+  color: var(--text-placeholder);
   margin-top: 2px;
 }
 .ns-item.protein .ns-value { color: #67c23a; }
@@ -794,7 +799,7 @@ onBeforeUnmount(() => {
 }
 .tcb-label {
   font-size: 12px;
-  color: #909399;
+  color: var(--text-placeholder);
   margin-bottom: 4px;
 }
 .tcb-value {
@@ -807,8 +812,8 @@ onBeforeUnmount(() => {
 }
 .tcb-unit {
   font-size: 13px;
-  color: #909399;
-  -webkit-text-fill-color: #909399;
+  color: var(--text-placeholder);
+  -webkit-text-fill-color: var(--text-placeholder);
   margin-left: 2px;
   font-weight: 400;
 }
@@ -829,28 +834,28 @@ onBeforeUnmount(() => {
 }
 .filter-label {
   font-size: 14px;
-  color: #606266;
+  color: var(--text-secondary);
   font-weight: 500;
 }
 
 .recipe-count {
   font-size: 13px;
-  color: #909399;
+  color: var(--text-placeholder);
   font-weight: 400;
   margin-left: 8px;
 }
 
 .recipe-card {
   position: relative;
-  background: #fff;
-  border: 1px solid #ebeef5;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
   border-radius: 12px;
   overflow: hidden;
   cursor: pointer;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 .recipe-card:hover {
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.12);
+  box-shadow: var(--shadow-hover);
   transform: translateY(-4px);
   border-color: #409eff;
 }
@@ -861,6 +866,7 @@ onBeforeUnmount(() => {
   justify-content: center;
   position: relative;
   overflow: hidden;
+  transition: background 0.3s;
 }
 .rc-header::after {
   content: '';
@@ -895,7 +901,7 @@ onBeforeUnmount(() => {
 .rc-name {
   font-size: 15px;
   font-weight: 600;
-  color: #303133;
+  color: var(--text-primary);
   margin-bottom: 10px;
   line-height: 1.3;
   min-height: 20px;
@@ -913,6 +919,7 @@ onBeforeUnmount(() => {
   padding: 8px 12px;
   background: #fef0f0;
   border-radius: 8px;
+  transition: background 0.3s;
 }
 .rc-cal-value {
   font-size: 20px;
@@ -922,7 +929,7 @@ onBeforeUnmount(() => {
 }
 .rc-cal-unit {
   font-size: 12px;
-  color: #909399;
+  color: var(--text-placeholder);
   margin-left: 2px;
 }
 .rc-nutrients {
@@ -935,7 +942,7 @@ onBeforeUnmount(() => {
   align-items: center;
   gap: 6px;
   font-size: 12px;
-  color: #606266;
+  color: var(--text-secondary);
 }
 .rcn-dot {
   width: 8px;
@@ -965,7 +972,7 @@ onBeforeUnmount(() => {
   display: flex;
   justify-content: center;
   padding: 40px 0;
-  color: #909399;
+  color: var(--text-placeholder);
 }
 
 .recipe-detail {
@@ -976,9 +983,10 @@ onBeforeUnmount(() => {
   gap: 20px;
   align-items: center;
   padding: 16px;
-  background: #fafbff;
+  background: var(--bg-tertiary);
   border-radius: 12px;
   margin-bottom: 20px;
+  transition: background 0.3s;
 }
 .rd-emoji-box {
   width: 90px;
@@ -1025,7 +1033,7 @@ onBeforeUnmount(() => {
 }
 .rd-cal-unit {
   font-size: 13px;
-  color: #909399;
+  color: var(--text-placeholder);
 }
 
 .rd-section {
@@ -1040,7 +1048,7 @@ onBeforeUnmount(() => {
   gap: 6px;
   font-size: 15px;
   font-weight: 600;
-  color: #303133;
+  color: var(--text-primary);
   margin-bottom: 14px;
   padding-left: 10px;
   border-left: 3px solid #409eff;
@@ -1056,10 +1064,10 @@ onBeforeUnmount(() => {
   justify-content: space-between;
   align-items: center;
   padding: 10px 14px;
-  background: #fafafa;
+  background: var(--bg-tertiary);
   border-radius: 8px;
-  border: 1px solid #f0f2f5;
-  transition: all 0.2s;
+  border: 1px solid var(--border-color-light);
+  transition: all 0.3s;
 }
 .ingredient-item:hover {
   background: #f5faff;
@@ -1067,7 +1075,7 @@ onBeforeUnmount(() => {
 }
 .ing-name {
   font-size: 13px;
-  color: #303133;
+  color: var(--text-primary);
   font-weight: 500;
 }
 .ing-amount {
@@ -1088,14 +1096,14 @@ onBeforeUnmount(() => {
   justify-content: space-around;
   margin-top: 8px;
   padding-top: 12px;
-  border-top: 1px dashed #ebeef5;
+  border-top: 1px dashed var(--border-color);
 }
 .dng-item {
   text-align: center;
 }
 .dng-label {
   font-size: 12px;
-  color: #909399;
+  color: var(--text-placeholder);
   margin-bottom: 4px;
 }
 .dng-value {
@@ -1106,7 +1114,7 @@ onBeforeUnmount(() => {
 .dng-value span {
   font-size: 12px;
   font-weight: 400;
-  color: #909399;
+  color: var(--text-placeholder);
   margin-left: 2px;
 }
 .dng-item.protein .dng-value { color: #67c23a; }
@@ -1125,14 +1133,15 @@ onBeforeUnmount(() => {
   padding: 14px;
   background: linear-gradient(135deg, #fafbff 0%, #f5faff 100%);
   border-radius: 10px;
-  border: 1px solid #ebeef5;
+  border: 1px solid var(--border-color);
   position: relative;
+  transition: background 0.3s;
 }
 .step-num {
   min-width: 30px;
   height: 30px;
   background: linear-gradient(135deg, #409eff 0%, #66b1ff 100%);
-  color: #fff;
+  color: var(--bg-secondary);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -1145,7 +1154,7 @@ onBeforeUnmount(() => {
 .step-content {
   flex: 1;
   font-size: 14px;
-  color: #303133;
+  color: var(--text-primary);
   line-height: 1.6;
   padding-top: 4px;
 }
@@ -1164,13 +1173,14 @@ onBeforeUnmount(() => {
   border: 1px solid #fde68a;
   border-radius: 10px;
   flex-wrap: wrap;
+  transition: all 0.3s;
 }
 .sub-original {
   display: flex;
   align-items: center;
   gap: 6px;
   padding: 6px 12px;
-  background: #fff;
+  background: var(--bg-secondary);
   border: 1px solid #fde68a;
   border-radius: 20px;
   font-size: 13px;
@@ -1203,5 +1213,12 @@ onBeforeUnmount(() => {
 
 :deep(.recipe-detail-dialog .el-dialog__body) {
   padding-top: 10px;
+}
+
+:deep(.el-table th.el-table__cell) {
+  background: var(--table-header-bg);
+  color: var(--text-secondary);
+  font-weight: 600;
+  transition: background 0.3s;
 }
 </style>

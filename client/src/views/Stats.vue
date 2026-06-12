@@ -563,5 +563,13 @@ onMounted(() => {
 .filter-section {
   display: flex;
   align-items: center;
+  transition: all 0.3s;
+}
+
+:deep(.el-table th.el-table__cell) {
+  background: var(--table-header-bg);
+  color: var(--text-secondary);
+  font-weight: 600;
+  transition: background 0.3s;
 }
 </style>

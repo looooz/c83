@@ -564,6 +564,7 @@ onMounted(() => {
   display: flex;
   align-items: center;
   gap: 20px;
+  transition: background 0.3s;
 }
 
 .est-icon-wrap {
@@ -575,6 +576,7 @@ onMounted(() => {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  transition: background 0.3s;
 }
 
 .est-info {
@@ -583,14 +585,14 @@ onMounted(() => {
 
 .est-label {
   font-size: 13px;
-  color: #909399;
+  color: var(--text-placeholder);
   margin-bottom: 6px;
 }
 
 .est-date {
   font-size: 22px;
   font-weight: 700;
-  color: #303133;
+  color: var(--text-primary);
   margin-bottom: 4px;
 }
 
@@ -617,20 +619,20 @@ onMounted(() => {
 
 .weight-label {
   font-size: 12px;
-  color: #909399;
+  color: var(--text-placeholder);
   margin-bottom: 8px;
 }
 
 .weight-value {
   font-size: 20px;
   font-weight: 700;
-  color: #303133;
+  color: var(--text-primary);
 }
 
 .weight-value .unit {
   font-size: 12px;
   font-weight: 400;
-  color: #909399;
+  color: var(--text-placeholder);
 }
 
 .weight-value.current {
@@ -649,11 +651,12 @@ onMounted(() => {
   padding: 12px 20px;
   background: linear-gradient(135deg, #f0f9eb 0%, #e1f3d8 100%);
   border-radius: 10px;
+  transition: background 0.3s;
 }
 
 .weight-change-label {
   font-size: 13px;
-  color: #606266;
+  color: var(--text-secondary);
 }
 
 .weight-change-value {
@@ -672,7 +675,7 @@ onMounted(() => {
 
 .pct-tag {
   font-size: 13px;
-  color: #909399;
+  color: var(--text-placeholder);
   font-weight: 400;
   margin-left: 6px;
 }
@@ -688,7 +691,7 @@ onMounted(() => {
   align-items: center;
   gap: 14px;
   padding: 12px 16px;
-  background: #f5f7fa;
+  background: var(--bg-primary);
   border-radius: 10px;
   opacity: 0.5;
   transition: all 0.3s;
@@ -709,11 +712,11 @@ onMounted(() => {
   width: 46px;
   height: 46px;
   border-radius: 50%;
-  background: #fff;
+  background: var(--bg-secondary);
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  box-shadow: var(--shadow-card);
 }
 
 .icon-emoji {
@@ -727,12 +730,12 @@ onMounted(() => {
 .milestone-percent {
   font-size: 16px;
   font-weight: 700;
-  color: #303133;
+  color: var(--text-primary);
 }
 
 .milestone-name {
   font-size: 12px;
-  color: #909399;
+  color: var(--text-placeholder);
   margin-top: 2px;
 }
 
@@ -744,6 +747,7 @@ onMounted(() => {
   padding: 14px;
   background: linear-gradient(135deg, #ecf5ff 0%, #d9ecff 100%);
   border-radius: 10px;
+  transition: background 0.3s;
 }
 
 .report-stat.green {
@@ -752,33 +756,34 @@ onMounted(() => {
 
 .report-label {
   font-size: 12px;
-  color: #909399;
+  color: var(--text-placeholder);
   margin-bottom: 6px;
 }
 
 .report-value {
   font-size: 20px;
   font-weight: 700;
-  color: #303133;
+  color: var(--text-primary);
 }
 
 .report-value .unit {
   font-size: 12px;
   font-weight: 400;
-  color: #909399;
+  color: var(--text-placeholder);
 }
 
 .weight-summary-box {
   padding: 14px 16px;
-  background: #fafbfc;
+  background: var(--bg-tertiary);
   border-radius: 10px;
-  border: 1px solid #ebeef5;
+  border: 1px solid var(--border-color);
+  transition: all 0.3s;
 }
 
 .ws-title {
   font-size: 14px;
   font-weight: 600;
-  color: #303133;
+  color: var(--text-primary);
   margin-bottom: 10px;
 }
 
@@ -788,7 +793,7 @@ onMounted(() => {
   align-items: center;
   margin-bottom: 6px;
   font-size: 13px;
-  color: #606266;
+  color: var(--text-secondary);
 }
 
 .ws-row:last-child {
@@ -806,7 +811,7 @@ onMounted(() => {
 }
 
 .trend-stable {
-  color: #909399;
+  color: var(--text-placeholder);
   font-weight: 600;
 }
 
@@ -822,6 +827,7 @@ onMounted(() => {
   background: linear-gradient(135deg, #fdf6ec 0%, #faecd8 100%);
   border-radius: 12px;
   border: 1px solid #f5dab1;
+  transition: background 0.3s;
 }
 
 .badge-icon {
@@ -839,5 +845,12 @@ onMounted(() => {
 .badge-unlocked {
   font-size: 11px;
   color: #67c23a;
+}
+
+:deep(.el-table th.el-table__cell) {
+  background: var(--table-header-bg);
+  color: var(--text-secondary);
+  font-weight: 600;
+  transition: background 0.3s;
 }
 </style>

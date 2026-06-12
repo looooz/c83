@@ -1,3 +1,93 @@
+:root {
+  --bg-primary: #f5f7fa;
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #fafafa;
+  --text-primary: #303133;
+  --text-secondary: #606266;
+  --text-placeholder: #909399;
+  --border-color: #ebeef5;
+  --border-color-light: #dcdfe6;
+  --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.05);
+  --shadow-hover: 0 4px 16px rgba(0, 0, 0, 0.08);
+  --primary-color: #409eff;
+  --success-color: #67c23a;
+  --warning-color: #e6a23c;
+  --danger-color: #f56c6c;
+  --sidebar-bg: #1f2d3d;
+  --sidebar-text: #bfcbd9;
+  --header-bg: #ffffff;
+  --header-border: #ebeef5;
+  --tag-bg-breakfast: #ecf5ff;
+  --tag-text-breakfast: #409eff;
+  --tag-bg-lunch: #fdf6ec;
+  --tag-text-lunch: #e6a23c;
+  --tag-bg-dinner: #f0f9eb;
+  --tag-text-dinner: #67c23a;
+  --tag-bg-snack: #fef0f0;
+  --tag-text-snack: #f56c6c;
+  --empty-bg: #ffffff;
+  --table-header-bg: #fafafa;
+  --table-header-text: #606266;
+  --input-bg: #ffffff;
+  --input-border: #dcdfe6;
+  --select-option-hover: #f5f7fa;
+  --gradient-purple: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --gradient-green: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+  --gradient-orange: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  --gradient-blue: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+  --calendar-empty: transparent;
+  --calendar-hover: #ecf5ff;
+  --calendar-hover-text: #409eff;
+  --card-border: transparent;
+  --scrollbar-thumb: #c0c4cc;
+  --scrollbar-track: #f5f7fa;
+}
+
+.dark {
+  --bg-primary: #141414;
+  --bg-secondary: #1f1f1f;
+  --bg-tertiary: #2a2a2a;
+  --text-primary: #e5eaf3;
+  --text-secondary: #a3a6ad;
+  --text-placeholder: #6b7280;
+  --border-color: #303133;
+  --border-color-light: #414243;
+  --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.3);
+  --shadow-hover: 0 4px 16px rgba(0, 0, 0, 0.4);
+  --primary-color: #337ecc;
+  --success-color: #529b2e;
+  --warning-color: #b88230;
+  --danger-color: #c45656;
+  --sidebar-bg: #0d0d0d;
+  --sidebar-text: #a3a6ad;
+  --header-bg: #1f1f1f;
+  --header-border: #303133;
+  --tag-bg-breakfast: #1d2e3e;
+  --tag-text-breakfast: #79bbff;
+  --tag-bg-lunch: #3e311d;
+  --tag-text-lunch: #f0c78a;
+  --tag-bg-dinner: #1e3a1e;
+  --tag-text-dinner: #95d475;
+  --tag-bg-snack: #3e1d1d;
+  --tag-text-snack: #f89898;
+  --empty-bg: #1f1f1f;
+  --table-header-bg: #2a2a2a;
+  --table-header-text: #a3a6ad;
+  --input-bg: #2a2a2a;
+  --input-border: #414243;
+  --select-option-hover: #3a3a3a;
+  --gradient-purple: linear-gradient(135deg, #4a5fb8 0%, #5a3d7a 100%);
+  --gradient-green: linear-gradient(135deg, #0d7a6f 0%, #2db85f 100%);
+  --gradient-orange: linear-gradient(135deg, #c073c8 0%, #c04352 100%);
+  --gradient-blue: linear-gradient(135deg, #3d87cc 0%, #00c2cc 100%);
+  --calendar-empty: transparent;
+  --calendar-hover: #2a3a4a;
+  --calendar-hover-text: #79bbff;
+  --card-border: #303133;
+  --scrollbar-thumb: #4a4a4a;
+  --scrollbar-track: #2a2a2a;
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -7,8 +97,13 @@
 html, body, #app {
   height: 100%;
   font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
-  background: #f5f7fa;
-  color: #303133;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background 0.3s, color 0.3s;
+}
+
+body {
+  background: var(--bg-primary) !important;
 }
 
 .page-container {
@@ -19,18 +114,20 @@ html, body, #app {
   font-size: 22px;
   font-weight: 600;
   margin-bottom: 20px;
-  color: #303133;
+  color: var(--text-primary);
   display: flex;
   align-items: center;
   gap: 10px;
 }
 
 .card-section {
-  background: #fff;
+  background: var(--bg-secondary);
   border-radius: 12px;
   padding: 20px;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+  box-shadow: var(--shadow-card);
   margin-bottom: 20px;
+  border: 1px solid var(--card-border);
+  transition: background 0.3s, box-shadow 0.3s, border-color 0.3s;
 }
 
 .section-title {
@@ -38,28 +135,31 @@ html, body, #app {
   font-weight: 600;
   margin-bottom: 16px;
   padding-left: 10px;
-  border-left: 3px solid #409eff;
+  border-left: 3px solid var(--primary-color);
+  color: var(--text-primary);
+  transition: color 0.3s;
 }
 
 .stat-card {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: var(--gradient-purple);
   color: #fff;
   border-radius: 12px;
   padding: 20px;
   position: relative;
   overflow: hidden;
+  transition: background 0.3s;
 }
 
 .stat-card.green {
-  background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+  background: var(--gradient-green);
 }
 
 .stat-card.orange {
-  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  background: var(--gradient-orange);
 }
 
 .stat-card.blue {
-  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+  background: var(--gradient-blue);
 }
 
 .stat-card .label {
@@ -95,15 +195,17 @@ html, body, #app {
 .nutrient-bar .label {
   width: 60px;
   font-size: 13px;
-  color: #606266;
+  color: var(--text-secondary);
+  transition: color 0.3s;
 }
 
 .nutrient-bar .bar {
   flex: 1;
   height: 8px;
-  background: #ebeef5;
+  background: var(--border-color);
   border-radius: 4px;
   overflow: hidden;
+  transition: background 0.3s;
 }
 
 .nutrient-bar .fill {
@@ -115,8 +217,9 @@ html, body, #app {
 .nutrient-bar .value-text {
   width: 100px;
   font-size: 13px;
-  color: #909399;
+  color: var(--text-placeholder);
   text-align: right;
+  transition: color 0.3s;
 }
 
 .progress-ring {
@@ -131,12 +234,13 @@ html, body, #app {
   border-radius: 12px;
   font-size: 12px;
   font-weight: 500;
+  transition: background 0.3s, color 0.3s;
 }
 
-.meal-tag.breakfast { background: #ecf5ff; color: #409eff; }
-.meal-tag.lunch { background: #fdf6ec; color: #e6a23c; }
-.meal-tag.dinner { background: #f0f9eb; color: #67c23a; }
-.meal-tag.snack { background: #fef0f0; color: #f56c6c; }
+.meal-tag.breakfast { background: var(--tag-bg-breakfast); color: var(--tag-text-breakfast); }
+.meal-tag.lunch { background: var(--tag-bg-lunch); color: var(--tag-text-lunch); }
+.meal-tag.dinner { background: var(--tag-bg-dinner); color: var(--tag-text-dinner); }
+.meal-tag.snack { background: var(--tag-bg-snack); color: var(--tag-text-snack); }
 
 .goal-tag {
   display: inline-block;
@@ -144,21 +248,27 @@ html, body, #app {
   border-radius: 12px;
   font-size: 12px;
   font-weight: 500;
+  transition: background 0.3s, color 0.3s;
 }
 
-.goal-tag.lose { background: #fef0f0; color: #f56c6c; }
-.goal-tag.gain { background: #f0f9eb; color: #67c23a; }
-.goal-tag.maintain { background: #ecf5ff; color: #409eff; }
+.goal-tag.lose { background: var(--tag-bg-snack); color: var(--tag-text-snack); }
+.goal-tag.gain { background: var(--tag-bg-dinner); color: var(--tag-text-dinner); }
+.goal-tag.maintain { background: var(--tag-bg-breakfast); color: var(--tag-text-breakfast); }
 
 .recipe-card {
-  border: 1px solid #ebeef5;
+  border: 1px solid var(--border-color);
   border-radius: 10px;
   overflow: hidden;
   transition: all 0.3s;
+  background: var(--bg-secondary);
+}
+
+.dark .recipe-card {
+  border-color: var(--border-color-light);
 }
 
 .recipe-card:hover {
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow-hover);
   transform: translateY(-2px);
 }
 
@@ -179,14 +289,17 @@ html, body, #app {
   font-size: 14px;
   font-weight: 600;
   margin-bottom: 8px;
+  color: var(--text-primary);
+  transition: color 0.3s;
 }
 
 .recipe-card .nutrients {
   display: flex;
   gap: 10px;
   font-size: 12px;
-  color: #909399;
+  color: var(--text-placeholder);
   flex-wrap: wrap;
+  transition: color 0.3s;
 }
 
 .calendar-day {
@@ -199,31 +312,191 @@ html, body, #app {
   position: relative;
   transition: all 0.2s;
   font-size: 13px;
+  color: var(--text-primary);
 }
 
 .calendar-day.today {
-  border: 2px solid #409eff;
+  border: 2px solid var(--primary-color);
 }
 
 .calendar-day.has-workout {
-  background: #67c23a;
+  background: var(--success-color);
   color: #fff;
   font-weight: 600;
 }
 
 .calendar-day:hover {
-  background: #ecf5ff;
-  color: #409eff;
+  background: var(--calendar-hover);
+  color: var(--calendar-hover-text);
 }
 
 .calendar-day.has-workout:hover {
-  background: #5daf34;
+  background: var(--success-color);
+  opacity: 0.9;
   color: #fff;
 }
 
 .calendar-day.empty {
-  background: transparent;
+  background: var(--calendar-empty);
   cursor: default;
+  color: var(--text-placeholder);
+}
+
+.dark .el-empty {
+  background: var(--empty-bg);
+}
+
+.dark .el-table {
+  --el-table-bg-color: var(--bg-secondary);
+  --el-table-tr-bg-color: var(--bg-secondary);
+  --el-table-header-bg-color: var(--table-header-bg);
+  --el-table-border-color: var(--border-color);
+  --el-table-text-color: var(--text-primary);
+  --el-table-header-text-color: var(--table-header-text);
+}
+
+.dark .el-table th.el-table__cell {
+  background: var(--table-header-bg) !important;
+  color: var(--table-header-text) !important;
+}
+
+.dark .el-table td.el-table__cell {
+  border-bottom-color: var(--border-color);
+}
+
+.dark .el-input__wrapper {
+  background: var(--input-bg);
+  box-shadow: 0 0 0 1px var(--input-border) inset;
+}
+
+.dark .el-input__inner {
+  color: var(--text-primary);
+}
+
+.dark .el-input__wrapper.is-focus {
+  box-shadow: 0 0 0 1px var(--primary-color) inset;
+}
+
+.dark .el-select__wrapper {
+  background: var(--input-bg);
+  border-color: var(--input-border);
+  color: var(--text-primary);
+}
+
+.dark .el-select-dropdown {
+  background: var(--bg-secondary);
+  border-color: var(--border-color-light);
+}
+
+.dark .el-select-dropdown__item {
+  color: var(--text-primary);
+}
+
+.dark .el-select-dropdown__item:hover {
+  background: var(--select-option-hover);
+}
+
+.dark .el-dialog {
+  --el-dialog-bg-color: var(--bg-secondary);
+  --el-dialog-title-color: var(--text-primary);
+  --el-dialog-footer-color: var(--text-primary);
+}
+
+.dark .el-form-item__label {
+  color: var(--text-secondary);
+}
+
+.dark .el-card {
+  --el-card-bg-color: var(--bg-secondary);
+  --el-card-border-color: var(--border-color);
+  --el-text-color-primary: var(--text-primary);
+}
+
+.dark .el-tabs__item {
+  color: var(--text-secondary);
+}
+
+.dark .el-tabs__item.is-active {
+  color: var(--primary-color);
+}
+
+.dark .el-tabs__nav-wrap::after {
+  background: var(--border-color);
+}
+
+.dark .el-date-editor {
+  --el-date-editor-background-color: var(--input-bg);
+  --el-date-editor-border-color: var(--input-border);
+  --el-date-editor-text-color: var(--text-primary);
+}
+
+.dark .el-picker-panel {
+  background: var(--bg-secondary);
+  border-color: var(--border-color-light);
+  color: var(--text-primary);
+}
+
+.dark .el-button--default {
+  --el-button-bg-color: var(--bg-tertiary);
+  --el-button-border-color: var(--border-color-light);
+  --el-button-text-color: var(--text-primary);
+  --el-button-hover-bg-color: var(--bg-secondary);
+  --el-button-hover-border-color: var(--primary-color);
+  --el-button-hover-text-color: var(--primary-color);
+}
+
+.dark .el-message-box {
+  background: var(--bg-secondary);
+  border-color: var(--border-color-light);
+}
+
+.dark .el-message-box__title {
+  color: var(--text-primary);
+}
+
+.dark .el-message-box__content {
+  color: var(--text-secondary);
+}
+
+.dark .el-tag {
+  --el-tag-border-color: var(--border-color-light);
+}
+
+.dark ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 4px;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #5a5a5a;
+}
+
+.theme-toggle-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s;
+  border: 1px solid var(--border-color-light);
+  background: var(--bg-tertiary);
+}
+
+.theme-toggle-btn:hover {
+  background: var(--primary-color);
+  color: #fff;
+  border-color: var(--primary-color);
 }
 
 .flex-between {
@@ -249,7 +522,7 @@ html, body, #app {
 .mt-20 { margin-top: 20px; }
 .mb-12 { margin-bottom: 12px; }
 
-.text-gray { color: #909399; }
+.text-gray { color: var(--text-placeholder); transition: color 0.3s; }
 .text-sm { font-size: 12px; }
 .text-lg { font-size: 16px; }
 .text-xl { font-size: 20px; }

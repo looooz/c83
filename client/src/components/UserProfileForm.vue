@@ -172,7 +172,8 @@ function handleCancel() {
 .tdee-preview {
   margin-top: 8px;
   padding: 16px;
-  background: #f5f7fa;
+  background: var(--bg-primary);
   border-radius: 8px;
+  transition: background 0.3s;
 }
 </style>

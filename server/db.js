@@ -6,8 +6,10 @@ const dbPath = path.join(__dirname, 'health.db');
 
 let _SQL = null;
 let _db = null;
+let _inTransaction = false;
 
 function save() {
+  if (_inTransaction) return;
   try {
     const data = _db.export();
     fs.writeFileSync(dbPath, Buffer.from(data));
@@ -18,15 +20,25 @@ function save() {
 
 function lastInsertRowid() {
   try {
-    const r = _db.exec('SELECT last_insert_rowid() AS id');
-    return r && r[0] && r[0].values[0] ? r[0].values[0][0] : 0;
+    const stmt = _db.prepare('SELECT last_insert_rowid() AS id');
+    let result = 0;
+    if (stmt.step()) {
+      result = stmt.getAsObject().id;
+    }
+    stmt.free();
+    return Number(result) || 0;
   } catch { return 0; }
 }
 
 function rowsModified() {
   try {
-    const r = _db.exec('SELECT changes() AS c');
-    return r && r[0] && r[0].values[0] ? r[0].values[0][0] : 0;
+    const stmt = _db.prepare('SELECT changes() AS c');
+    let result = 0;
+    if (stmt.step()) {
+      result = stmt.getAsObject().c;
+    }
+    stmt.free();
+    return Number(result) || 0;
   } catch { return 0; }
 }
 
@@ -99,7 +111,13 @@ function prepare(sql) {
 
 function exec(sql) {
   try {
-    _db.run(sql);
+    const statements = sql.split(';').filter(s => s.trim());
+    for (const stmtSql of statements) {
+      if (!stmtSql.trim()) continue;
+      const stmt = _db.prepare(stmtSql);
+      while (stmt.step()) {}
+      stmt.free();
+    }
     save();
   } catch (e) {
     console.error('[exec error]', sql, e.message);
@@ -107,16 +125,25 @@ function exec(sql) {
   }
 }
 
+function runSql(sql) {
+  const stmt = _db.prepare(sql);
+  while (stmt.step()) {}
+  stmt.free();
+}
+
 function transaction(fn) {
   return (...args) => {
-    _db.run('BEGIN');
+    _inTransaction = true;
+    runSql('BEGIN TRANSACTION');
     try {
       const result = fn(...args);
-      _db.run('COMMIT');
+      runSql('COMMIT');
+      _inTransaction = false;
       save();
       return result;
     } catch (e) {
-      try { _db.run('ROLLBACK'); } catch {}
+      _inTransaction = false;
+      try { runSql('ROLLBACK'); } catch {}
       throw e;
     }
   };

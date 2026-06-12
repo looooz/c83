@@ -8,8 +8,8 @@
       <el-menu
         :default-active="activeMenu"
         router
-        background-color="#1f2d3d"
-        text-color="#bfcbd9"
+        :background-color="sidebarBg"
+        :text-color="sidebarText"
         active-text-color="#409EFF"
         class="menu"
       >
@@ -52,11 +52,15 @@
           </el-breadcrumb>
         </div>
         <div class="header-right">
+          <div class="theme-toggle-btn" @click="toggleTheme" :title="themeStore.isDark ? '切换到亮色模式' : '切换到暗色模式'">
+            <el-icon v-if="!themeStore.isDark"><Moon /></el-icon>
+            <el-icon v-else><Sunny /></el-icon>
+          </div>
           <el-select
             v-if="users.length"
             v-model="currentUserId"
             size="small"
-            style="width: 160px; margin-right: 16px"
+            style="width: 160px; margin-left: 12px"
             @change="switchUser"
           >
             <el-option
@@ -66,7 +70,7 @@
               :value="u.id"
             />
           </el-select>
-          <el-button type="primary" size="small" @click="showCreateUser = true">
+          <el-button type="primary" size="small" style="margin-left: 12px" @click="showCreateUser = true">
             <el-icon><Plus /></el-icon>新建用户
           </el-button>
         </div>
@@ -87,16 +91,21 @@ import { ref, computed, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import { useUserStore } from '@/stores/user'
+import { useThemeStore } from '@/stores/theme'
 import UserProfileForm from '@/components/UserProfileForm.vue'
 import api from '@/api'
 
 const route = useRoute()
 const router = useRouter()
 const userStore = useUserStore()
+const themeStore = useThemeStore()
 
 const users = ref([])
 const currentUserId = ref(null)
 const showCreateUser = ref(false)
+
+const sidebarBg = computed(() => themeStore.isDark ? '#0d0d0d' : '#1f2d3d')
+const sidebarText = computed(() => themeStore.isDark ? '#a3a6ad' : '#bfcbd9')
 
 const activeMenu = computed(() => route.path)
 const currentPageName = computed(() => {
@@ -111,6 +120,10 @@ const currentPageName = computed(() => {
   }
   return map[route.path] || ''
 })
+
+function toggleTheme() {
+  themeStore.toggleTheme()
+}
 
 async function loadUsers() {
   try {
@@ -150,8 +163,9 @@ onMounted(loadUsers)
   height: 100vh;
 }
 .sidebar {
-  background: #1f2d3d;
+  background: var(--sidebar-bg);
   overflow-y: auto;
+  transition: background 0.3s;
 }
 .logo {
   height: 60px;
@@ -172,16 +186,35 @@ onMounted(loadUsers)
   line-height: 52px;
 }
 .header {
-  background: #fff;
-  border-bottom: 1px solid #ebeef5;
+  background: var(--header-bg);
+  border-bottom: 1px solid var(--header-border);
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 0 24px;
+  transition: background 0.3s, border-color 0.3s;
+}
+.header-right {
+  display: flex;
+  align-items: center;
 }
 .main-content {
-  background: #f5f7fa;
+  background: var(--bg-primary);
   overflow-y: auto;
   padding: 0;
+  transition: background 0.3s;
+}
+
+:deep(.el-breadcrumb__item) {
+  color: var(--text-secondary);
+}
+:deep(.el-breadcrumb__inner) {
+  color: var(--text-secondary);
+}
+:deep(.el-breadcrumb__inner.is-link) {
+  color: var(--text-primary);
+}
+:deep(.el-breadcrumb__inner.is-link:hover) {
+  color: var(--primary-color);
 }
 </style>

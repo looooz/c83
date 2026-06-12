@@ -216,7 +216,8 @@ onMounted(() => {
 <style scoped>
 .meal-item {
   padding: 12px 0;
-  border-bottom: 1px dashed #ebeef5;
+  border-bottom: 1px dashed var(--border-color);
+  transition: all 0.3s;
 }
 .meal-item:last-child {
   border-bottom: none;

@@ -157,9 +157,10 @@ watch(() => props.modelValue, (val) => {
 
 <style scoped>
 .workout-calendar {
-  background: #fff;
+  background: var(--bg-secondary);
   border-radius: 12px;
   padding: 16px;
+  transition: background 0.3s;
 }
 
 .calendar-header {
@@ -173,7 +174,7 @@ watch(() => props.modelValue, (val) => {
 .calendar-title {
   font-size: 16px;
   font-weight: 600;
-  color: #303133;
+  color: var(--text-primary);
   min-width: 120px;
   text-align: center;
 }
@@ -189,7 +190,7 @@ watch(() => props.modelValue, (val) => {
   text-align: center;
   font-size: 13px;
   font-weight: 500;
-  color: #909399;
+  color: var(--text-placeholder);
   padding: 8px 0;
 }
 
@@ -208,7 +209,7 @@ watch(() => props.modelValue, (val) => {
   border-radius: 10px;
   cursor: pointer;
   position: relative;
-  transition: all 0.2s;
+  transition: all 0.3s;
   font-size: 13px;
   padding: 4px;
   border: 2px solid transparent;
@@ -232,8 +233,9 @@ watch(() => props.modelValue, (val) => {
 
 .calendar-day.has-workout {
   background: linear-gradient(135deg, #67c23a 0%, #85ce61 100%);
-  color: #fff;
+  color: var(--bg-secondary);
   font-weight: 600;
+  transition: background 0.3s;
 }
 
 .calendar-day.has-workout.selected {
@@ -241,7 +243,7 @@ watch(() => props.modelValue, (val) => {
 }
 
 .calendar-day:hover:not(.empty) {
-  background: #f5f7fa;
+  background: var(--bg-primary);
   transform: translateY(-1px);
 }
 
@@ -258,7 +260,7 @@ watch(() => props.modelValue, (val) => {
   width: 4px;
   height: 4px;
   border-radius: 50%;
-  background: #fff;
+  background: var(--bg-secondary);
   margin-top: 3px;
 }
 
@@ -279,7 +281,7 @@ watch(() => props.modelValue, (val) => {
   gap: 20px;
   margin-top: 16px;
   padding-top: 12px;
-  border-top: 1px solid #ebeef5;
+  border-top: 1px solid var(--border-color);
 }
 
 .legend-item {
@@ -287,7 +289,7 @@ watch(() => props.modelValue, (val) => {
   align-items: center;
   gap: 6px;
   font-size: 12px;
-  color: #606266;
+  color: var(--text-secondary);
 }
 
 .legend-dot {
@@ -299,11 +301,12 @@ watch(() => props.modelValue, (val) => {
 
 .today-dot {
   border-color: #409eff;
-  background: #fff;
+  background: var(--bg-secondary);
 }
 
 .workout-dot-box {
   background: linear-gradient(135deg, #67c23a 0%, #85ce61 100%);
+  transition: background 0.3s;
 }
 
 .selected-dot {

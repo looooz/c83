@@ -785,11 +785,12 @@ onMounted(() => {
 }
 
 .workout-tabs :deep(.el-tabs__header) {
-  background: #fff;
+  background: var(--bg-secondary);
   border-radius: 12px;
   padding: 0 16px;
   margin-bottom: 20px;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+  box-shadow: var(--shadow-card);
+  transition: background 0.3s;
 }
 
 .workout-tabs :deep(.el-tabs__item) {
@@ -810,20 +811,20 @@ onMounted(() => {
 }
 
 .preset-card {
-  background: #fff;
+  background: var(--bg-secondary);
   border-radius: 12px;
   padding: 20px;
   display: flex;
   align-items: center;
   gap: 16px;
   margin-bottom: 16px;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+  box-shadow: var(--shadow-card);
   border-left: 4px solid #409eff;
   transition: all 0.25s;
 }
 
 .preset-card:hover {
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  box-shadow: var(--shadow-hover);
   transform: translateY(-2px);
 }
 
@@ -840,7 +841,8 @@ onMounted(() => {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  color: #fff;
+  color: var(--bg-secondary);
+  transition: background 0.3s;
 }
 
 .减脂计划 .preset-icon { background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%); }
@@ -856,13 +858,13 @@ onMounted(() => {
 .preset-name {
   font-size: 17px;
   font-weight: 700;
-  color: #303133;
+  color: var(--text-primary);
   margin-bottom: 6px;
 }
 
 .preset-desc {
   font-size: 13px;
-  color: #606266;
+  color: var(--text-secondary);
   margin-bottom: 10px;
   line-height: 1.5;
 }
@@ -887,15 +889,15 @@ onMounted(() => {
 }
 
 .my-plan-card {
-  background: #fff;
+  background: var(--bg-secondary);
   border-radius: 12px;
   padding: 18px 20px;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
-  transition: all 0.2s;
+  box-shadow: var(--shadow-card);
+  transition: all 0.3s;
 }
 
 .my-plan-card:hover {
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  box-shadow: var(--shadow-hover);
 }
 
 .plan-header {
@@ -909,11 +911,12 @@ onMounted(() => {
   height: 48px;
   border-radius: 12px;
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: #fff;
+  color: var(--bg-secondary);
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  transition: background 0.3s;
 }
 
 .plan-info {
@@ -924,7 +927,7 @@ onMounted(() => {
 .plan-name {
   font-size: 16px;
   font-weight: 600;
-  color: #303133;
+  color: var(--text-primary);
   margin-bottom: 6px;
 }
 
@@ -937,12 +940,12 @@ onMounted(() => {
 
 .plan-count {
   font-size: 12px;
-  color: #909399;
+  color: var(--text-placeholder);
 }
 
 .plan-date {
   font-size: 12px;
-  color: #909399;
+  color: var(--text-placeholder);
 }
 
 .plan-actions {
@@ -955,9 +958,9 @@ onMounted(() => {
 .plan-desc {
   margin-top: 10px;
   padding-top: 10px;
-  border-top: 1px dashed #ebeef5;
+  border-top: 1px dashed var(--border-color);
   font-size: 13px;
-  color: #606266;
+  color: var(--text-secondary);
   line-height: 1.5;
 }
 
@@ -976,9 +979,9 @@ onMounted(() => {
   align-items: center;
   justify-content: space-between;
   padding: 14px;
-  border: 1px solid #ebeef5;
+  border: 1px solid var(--border-color);
   border-radius: 10px;
-  transition: all 0.2s;
+  transition: all 0.3s;
 }
 
 .log-item:hover {
@@ -999,11 +1002,12 @@ onMounted(() => {
   height: 40px;
   border-radius: 10px;
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: #fff;
+  color: var(--bg-secondary);
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  transition: background 0.3s;
 }
 
 .log-info {
@@ -1014,13 +1018,13 @@ onMounted(() => {
 .log-name {
   font-size: 14px;
   font-weight: 600;
-  color: #303133;
+  color: var(--text-primary);
   margin-bottom: 4px;
 }
 
 .log-meta {
   font-size: 12px;
-  color: #606266;
+  color: var(--text-secondary);
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -1028,7 +1032,7 @@ onMounted(() => {
 }
 
 .log-meta .divider {
-  color: #dcdfe6;
+  color: var(--border-color-light);
 }
 
 .calories-text {
@@ -1038,10 +1042,10 @@ onMounted(() => {
 
 .log-notes {
   font-size: 12px;
-  color: #909399;
+  color: var(--text-placeholder);
   margin-top: 4px;
   padding-top: 4px;
-  border-top: 1px dashed #ebeef5;
+  border-top: 1px dashed var(--border-color);
 }
 
 .log-actions {
@@ -1058,9 +1062,10 @@ onMounted(() => {
   align-items: center;
   gap: 16px;
   padding: 16px;
-  background: linear-gradient(135deg, #f5f7fa 0%, #e8edf5 100%);
+  background: linear-gradient(135deg, var(--bg-primary) 0%, #e8edf5 100%);
   border-radius: 12px;
   margin-bottom: 20px;
+  transition: background 0.3s;
 }
 
 .pd-icon {
@@ -1068,11 +1073,12 @@ onMounted(() => {
   height: 64px;
   border-radius: 16px;
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: #fff;
+  color: var(--bg-secondary);
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  transition: background 0.3s;
 }
 
 .pd-info {
@@ -1083,13 +1089,13 @@ onMounted(() => {
 .pd-name {
   font-size: 20px;
   font-weight: 700;
-  color: #303133;
+  color: var(--text-primary);
   margin-bottom: 6px;
 }
 
 .pd-desc {
   font-size: 13px;
-  color: #606266;
+  color: var(--text-secondary);
   margin-bottom: 10px;
   line-height: 1.5;
 }
@@ -1101,21 +1107,22 @@ onMounted(() => {
 }
 
 .pd-day-block {
-  border: 1px solid #ebeef5;
+  border: 1px solid var(--border-color);
   border-radius: 10px;
   overflow: hidden;
 }
 
 .pd-day-header {
   padding: 10px 14px;
-  background: #fafafa;
+  background: var(--bg-tertiary);
   font-size: 14px;
   font-weight: 600;
-  color: #303133;
+  color: var(--text-primary);
   display: flex;
   align-items: center;
   gap: 6px;
-  border-bottom: 1px solid #ebeef5;
+  border-bottom: 1px solid var(--border-color);
+  transition: background 0.3s;
 }
 
 .pd-exercise-list {
@@ -1127,7 +1134,7 @@ onMounted(() => {
   align-items: flex-start;
   gap: 12px;
   padding: 10px 0;
-  border-bottom: 1px dashed #ebeef5;
+  border-bottom: 1px dashed var(--border-color);
 }
 
 .pd-exercise-item:last-child {
@@ -1139,7 +1146,7 @@ onMounted(() => {
   height: 24px;
   border-radius: 50%;
   background: #409eff;
-  color: #fff;
+  color: var(--bg-secondary);
   font-size: 12px;
   font-weight: 600;
   display: flex;
@@ -1157,7 +1164,7 @@ onMounted(() => {
 .pd-ex-name {
   font-size: 14px;
   font-weight: 600;
-  color: #303133;
+  color: var(--text-primary);
   margin-bottom: 6px;
 }
 
@@ -1170,13 +1177,13 @@ onMounted(() => {
 
 .pd-ex-desc {
   font-size: 12px;
-  color: #909399;
+  color: var(--text-placeholder);
   margin-left: 6px;
 }
 
 .unit-text {
   margin-left: 8px;
-  color: #909399;
+  color: var(--text-placeholder);
   font-size: 13px;
 }
 
@@ -1187,19 +1194,19 @@ onMounted(() => {
 .date-main {
   font-size: 13px;
   font-weight: 500;
-  color: #303133;
+  color: var(--text-primary);
 }
 
 .date-week {
   font-size: 11px;
-  color: #909399;
+  color: var(--text-placeholder);
   margin-top: 2px;
 }
 
 .exercise-name {
   font-size: 13px;
   font-weight: 500;
-  color: #303133;
+  color: var(--text-primary);
 }
 
 .flex-between {
@@ -1208,7 +1215,7 @@ onMounted(() => {
   align-items: center;
 }
 
-.text-gray { color: #909399; }
+.text-gray { color: var(--text-placeholder); }
 .text-sm { font-size: 12px; }
 
 :deep(.el-table) {
@@ -1217,8 +1224,9 @@ onMounted(() => {
 }
 
 :deep(.el-table th.el-table__cell) {
-  background: #fafafa;
-  color: #606266;
+  background: var(--table-header-bg);
+  color: var(--text-secondary);
   font-weight: 600;
+  transition: background 0.3s;
 }
 </style>

@@ -240,7 +240,33 @@
             </el-select>
           </el-form-item>
           <el-form-item label="食物" prop="food_name">
-            <el-input v-model="mealForm.food_name" placeholder="请输入食物名称" :readonly="!!mealForm.food_id && !isEditMode" />
+            <el-select
+              v-model="mealForm.food_id"
+              placeholder="请选择食物"
+              filterable
+              clearable
+              style="width: 100%;"
+              :disabled="isEditMode && editingId"
+              @change="onFoodSelect"
+            >
+              <el-option
+                v-for="food in allFoods"
+                :key="food.id"
+                :label="food.name + ' (' + food.category + ') - ' + food.calories_per_100g + '大卡/100g'"
+                :value="food.id"
+              >
+                <span style="float: left">{{ food.name }}</span>
+                <span style="float: right; color: #8492a6; font-size: 12px;">
+                  {{ food.calories_per_100g }}大卡/100g
+                </span>
+              </el-option>
+            </el-select>
+            <el-input
+              v-if="isEditMode && editingId && !mealForm.food_id"
+              v-model="mealForm.food_name"
+              placeholder="请输入食物名称"
+              style="margin-top: 8px;"
+            />
           </el-form-item>
           <el-form-item label="份量" prop="portion">
             <el-input-number
@@ -444,6 +470,7 @@ const searchKeyword = ref('')
 const selectedCategory = ref('')
 const categories = ref([])
 const foods = ref([])
+const allFoods = ref([])
 const recentFoods = ref([])
 const loadingFoods = ref(false)
 const mealRecords = ref([])
@@ -482,6 +509,7 @@ const mealForm = reactive(defaultMealForm())
 
 const mealFormRules = {
   meal_type: [{ required: true, message: '请选择餐次', trigger: 'change' }],
+  food_id: [{ required: true, message: '请选择食物', trigger: 'change' }],
   food_name: [{ required: true, message: '请输入食物名称', trigger: 'blur' }],
   portion: [{ required: true, message: '请输入份量', trigger: 'blur' }],
   meal_time: [{ required: true, message: '请选择用餐时间', trigger: 'change' }]
@@ -514,6 +542,28 @@ function getMealsByType(type) {
 
 function formatTime(t) {
   return dayjs(t).format('HH:mm')
+}
+
+function onFoodSelect(foodId) {
+  if (!foodId) {
+    selectedFood.value = null
+    mealForm.food_name = ''
+    mealForm.calories = 0
+    mealForm.protein = 0
+    mealForm.carbs = 0
+    mealForm.fat = 0
+    return
+  }
+  const food = allFoods.value.find(f => f.id === foodId)
+  if (food) {
+    selectedFood.value = food
+    mealForm.food_name = food.name
+    mealForm.unit = food.default_unit || '克'
+    if (!mealForm.portion) {
+      mealForm.portion = 100
+    }
+    calcNutrition()
+  }
 }
 
 function calcNutrition() {
@@ -560,6 +610,19 @@ function debounceSearch() {
 async function loadCategories() {
   try {
     categories.value = await api.get('/foods/categories')
+  } catch (e) {
+    console.error(e)
+  }
+}
+
+async function loadAllFoods() {
+  if (!userStore.userId) return
+  try {
+    const params = {
+      user_id: userStore.userId,
+      limit: 500
+    }
+    allFoods.value = await api.get('/foods', { params })
   } catch (e) {
     console.error(e)
   }
@@ -617,6 +680,7 @@ async function loadSummary() {
 }
 
 function loadData() {
+  loadAllFoods()
   loadFoods()
   loadRecentFoods()
   loadMealRecords()
@@ -653,7 +717,12 @@ function openAddDialog(food) {
 function openEditDialog(row) {
   isEditMode.value = true
   editingId.value = row.id
-  selectedFood.value = null
+  if (row.food_id) {
+    const food = allFoods.value.find(f => f.id === row.food_id)
+    selectedFood.value = food || null
+  } else {
+    selectedFood.value = null
+  }
   Object.assign(mealForm, {
     meal_type: row.meal_type,
     food_id: row.food_id,
@@ -671,6 +740,16 @@ function openEditDialog(row) {
 
 async function handleSubmitMeal() {
   if (!mealFormRef.value) return
+
+  if (!isEditMode.value && !mealForm.food_id) {
+    ElMessage.warning('请选择食物')
+    return
+  }
+  if (!mealForm.food_name || !mealForm.food_name.trim()) {
+    ElMessage.warning('请输入食物名称')
+    return
+  }
+
   await mealFormRef.value.validate(async (valid) => {
     if (!valid) return
     submitting.value = true
@@ -731,6 +810,7 @@ async function handleSubmitCustomFood() {
       await api.post('/foods', payload)
       ElMessage.success('自定义食物添加成功')
       customFoodDialogVisible.value = false
+      loadAllFoods()
       loadFoods()
     } catch (e) {
       ElMessage.error(e.message || '添加失败')
@@ -775,12 +855,13 @@ onMounted(() => {
 }
 .total-calories {
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: #fff;
+  color: var(--bg-secondary);
   padding: 12px 24px;
   border-radius: 10px;
   display: flex;
   align-items: baseline;
   gap: 6px;
+  transition: background 0.3s;
 }
 .total-calories .label {
   font-size: 13px;
@@ -805,11 +886,11 @@ onMounted(() => {
 .recent-section {
   margin-bottom: 16px;
   padding-bottom: 16px;
-  border-bottom: 1px dashed #ebeef5;
+  border-bottom: 1px dashed var(--border-color);
 }
 .recent-title {
   font-size: 13px;
-  color: #909399;
+  color: var(--text-placeholder);
   margin-bottom: 10px;
   display: flex;
   align-items: center;
@@ -821,12 +902,12 @@ onMounted(() => {
   gap: 8px;
 }
 .recent-item {
-  background: #f5f7fa;
-  border: 1px solid #ebeef5;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
   border-radius: 8px;
   padding: 8px 12px;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all 0.3s;
 }
 .recent-item:hover {
   background: #ecf5ff;
@@ -835,11 +916,11 @@ onMounted(() => {
 .recent-name {
   font-size: 13px;
   font-weight: 500;
-  color: #303133;
+  color: var(--text-primary);
 }
 .recent-cal {
   font-size: 11px;
-  color: #909399;
+  color: var(--text-placeholder);
   margin-top: 2px;
 }
 
@@ -850,16 +931,16 @@ onMounted(() => {
   display: flex;
   align-items: center;
   padding: 12px;
-  border: 1px solid #ebeef5;
+  border: 1px solid var(--border-color);
   border-radius: 10px;
   margin-bottom: 10px;
   cursor: pointer;
-  transition: all 0.25s;
+  transition: all 0.3s;
 }
 .food-item:hover {
   border-color: #409eff;
   background: #f5faff;
-  box-shadow: 0 2px 10px rgba(64, 158, 255, 0.08);
+  box-shadow: var(--shadow-hover);
 }
 .food-info {
   flex: 1;
@@ -868,18 +949,18 @@ onMounted(() => {
 .food-name {
   font-size: 14px;
   font-weight: 600;
-  color: #303133;
+  color: var(--text-primary);
   margin-bottom: 4px;
 }
 .food-meta {
   font-size: 12px;
-  color: #909399;
+  color: var(--text-placeholder);
   display: flex;
   align-items: center;
   gap: 6px;
 }
 .food-dot {
-  color: #dcdfe6;
+  color: var(--border-color-light);
 }
 .food-nutrition {
   text-align: right;
@@ -894,12 +975,12 @@ onMounted(() => {
 .food-nutrition .calories span {
   font-size: 11px;
   font-weight: 400;
-  color: #909399;
+  color: var(--text-placeholder);
   margin-left: 2px;
 }
 .nutrients {
   font-size: 11px;
-  color: #909399;
+  color: var(--text-placeholder);
   margin-top: 2px;
   display: flex;
   flex-direction: column;
@@ -917,19 +998,19 @@ onMounted(() => {
   display: flex;
   justify-content: center;
   padding: 40px 0;
-  color: #909399;
+  color: var(--text-placeholder);
 }
 
 .meal-summary-card {
-  background: #fff;
-  border: 1px solid #ebeef5;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
   border-radius: 10px;
   padding: 14px;
   border-top: 3px solid transparent;
-  transition: all 0.2s;
+  transition: all 0.3s;
 }
 .meal-summary-card:hover {
-  box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+  box-shadow: var(--shadow-card);
 }
 .meal-summary-card.breakfast { border-top-color: #409eff; }
 .meal-summary-card.lunch { border-top-color: #e6a23c; }
@@ -942,20 +1023,20 @@ onMounted(() => {
 .ms-calories {
   font-size: 22px;
   font-weight: 700;
-  color: #303133;
+  color: var(--text-primary);
   margin-bottom: 8px;
 }
 .ms-calories span {
   font-size: 12px;
   font-weight: 400;
-  color: #909399;
+  color: var(--text-placeholder);
   margin-left: 2px;
 }
 .ms-nutrients {
   display: flex;
   justify-content: space-between;
   font-size: 12px;
-  color: #606266;
+  color: var(--text-secondary);
 }
 .ms-nutrients .dot {
   display: inline-block;
@@ -971,7 +1052,7 @@ onMounted(() => {
 
 .record-count {
   font-size: 13px;
-  color: #909399;
+  color: var(--text-placeholder);
   font-weight: 400;
 }
 
@@ -990,7 +1071,7 @@ onMounted(() => {
 }
 .section-cal {
   font-size: 13px;
-  color: #606266;
+  color: var(--text-secondary);
   font-weight: 500;
 }
 
@@ -1000,11 +1081,11 @@ onMounted(() => {
 .fc-name {
   font-size: 14px;
   font-weight: 500;
-  color: #303133;
+  color: var(--text-primary);
 }
 .fc-time {
   font-size: 11px;
-  color: #909399;
+  color: var(--text-placeholder);
   margin-top: 2px;
 }
 .highlight {
@@ -1016,15 +1097,16 @@ onMounted(() => {
 .fat-text { color: #e6a23c; }
 
 .nutrition-calc-box {
-  background: #f5f7fa;
+  background: var(--bg-primary);
   border-radius: 10px;
   padding: 16px;
   margin-top: 8px;
+  transition: background 0.3s;
 }
 .calc-title {
   font-size: 14px;
   font-weight: 600;
-  color: #303133;
+  color: var(--text-primary);
   margin-bottom: 12px;
   display: flex;
   align-items: center;
@@ -1032,16 +1114,16 @@ onMounted(() => {
 }
 .calc-label {
   font-size: 11px;
-  color: #909399;
+  color: var(--text-placeholder);
   text-align: center;
   margin-top: 4px;
 }
 .calc-tip {
   font-size: 12px;
-  color: #909399;
+  color: var(--text-placeholder);
   margin-top: 12px;
   padding-top: 12px;
-  border-top: 1px dashed #dcdfe6;
+  border-top: 1px dashed var(--border-color-light);
 }
 
 :deep(.el-table) {
@@ -1049,8 +1131,9 @@ onMounted(() => {
   overflow: hidden;
 }
 :deep(.el-table th.el-table__cell) {
-  background: #fafafa;
-  color: #606266;
+  background: var(--table-header-bg);
+  color: var(--text-secondary);
   font-weight: 600;
+  transition: background 0.3s;
 }
 </style>
