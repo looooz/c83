@@ -41,6 +41,17 @@
   --card-border: transparent;
   --scrollbar-thumb: #c0c4cc;
   --scrollbar-track: #f5f7fa;
+  --item-hover-bg: #f5faff;
+  --item-recent-hover-bg: #ecf5ff;
+  --item-hover-border: #409eff;
+  --suggestion-bg: linear-gradient(135deg, #fafbff 0%, #f0f9ff 100%);
+  --step-bg: linear-gradient(135deg, #fafbff 0%, #f5faff 100%);
+  --substitution-bg: #fffbeb;
+  --substitution-border: #fde68a;
+  --substitution-text: #92400e;
+  --substitution-replace-bg: #ecfdf5;
+  --substitution-replace-border: #a7f3d0;
+  --substitution-replace-text: #065f46;
 }
 
 .dark {
@@ -86,6 +97,17 @@
   --card-border: #303133;
   --scrollbar-thumb: #4a4a4a;
   --scrollbar-track: #2a2a2a;
+  --item-hover-bg: #2a3545;
+  --item-recent-hover-bg: #1d2e3e;
+  --item-hover-border: #337ecc;
+  --suggestion-bg: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  --step-bg: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  --substitution-bg: #3a3520;
+  --substitution-border: #5a4f2a;
+  --substitution-text: #d4a855;
+  --substitution-replace-bg: #1a3a2a;
+  --substitution-replace-border: #2a5a3a;
+  --substitution-replace-text: #55d488;
 }
 
 * {
@@ -460,6 +482,41 @@ body {
 
 .dark .el-tag {
   --el-tag-border-color: var(--border-color-light);
+}
+
+.dark .el-input-number {
+  --el-input-number-bg-color: var(--input-bg);
+  --el-input-number-border-color: var(--input-border);
+  --el-input-number-text-color: var(--text-primary);
+  --el-input-number-controls-bg: var(--input-bg);
+  --el-input-number-controls-border: var(--input-border);
+  --el-input-number-controls-text-color: var(--text-secondary);
+  --el-input-number-controls-hover-bg: var(--bg-tertiary);
+  --el-input-number-controls-hover-text: var(--text-primary);
+}
+
+.dark .el-input-number .el-input__wrapper {
+  background: var(--input-bg);
+  box-shadow: 0 0 0 1px var(--input-border) inset;
+}
+
+.dark .el-input-number .el-input-number__decrease,
+.dark .el-input-number .el-input-number__increase {
+  background: var(--input-bg);
+  border-color: var(--input-border);
+  color: var(--text-secondary);
+}
+
+.dark .el-input-number .el-input-number__decrease:hover,
+.dark .el-input-number .el-input-number__increase:hover {
+  background: var(--bg-tertiary);
+  color: var(--primary-color);
+}
+
+.dark .el-input-number .el-input-number__decrease.is-disabled,
+.dark .el-input-number .el-input-number__increase.is-disabled {
+  color: var(--text-placeholder);
+  background: var(--input-bg);
 }
 
 .dark ::-webkit-scrollbar {

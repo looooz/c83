@@ -101,7 +101,7 @@
               <div class="section-title">餐次热量分配建议</div>
               <el-row :gutter="8">
                 <el-col v-for="meal in mealPlan" :key="meal.name" :span="6">
-                  <div class="meal-card" :style="{ background: meal.bg }">
+                  <div :class="['meal-card', meal.tag]">
                     <div class="meal-name">{{ meal.name }}</div>
                     <div class="meal-cal">{{ meal.cal }} 大卡</div>
                     <div class="meal-ratio">{{ meal.ratio }}</div>
@@ -201,10 +201,10 @@ const macros = computed(() => {
 const mealPlan = computed(() => {
   const budget = user.value?.daily_calories_budget || 0
   return [
-    { name: '早餐', cal: Math.round(budget * 0.3), ratio: '30%', bg: '#ecf5ff' },
-    { name: '午餐', cal: Math.round(budget * 0.4), ratio: '40%', bg: '#fdf6ec' },
-    { name: '晚餐', cal: Math.round(budget * 0.2), ratio: '20%', bg: '#f0f9eb' },
-    { name: '加餐', cal: Math.round(budget * 0.1), ratio: '10%', bg: '#fef0f0' }
+    { name: '早餐', cal: Math.round(budget * 0.3), ratio: '30%', tag: 'breakfast' },
+    { name: '午餐', cal: Math.round(budget * 0.4), ratio: '40%', tag: 'lunch' },
+    { name: '晚餐', cal: Math.round(budget * 0.2), ratio: '20%', tag: 'dinner' },
+    { name: '加餐', cal: Math.round(budget * 0.1), ratio: '10%', tag: 'snack' }
   ]
 })
 
@@ -303,6 +303,10 @@ onMounted(() => window.addEventListener('resize', () => chart?.resize()))
   text-align: center;
   transition: background 0.3s;
 }
+.meal-card.breakfast { background: var(--tag-bg-breakfast); }
+.meal-card.lunch { background: var(--tag-bg-lunch); }
+.meal-card.dinner { background: var(--tag-bg-dinner); }
+.meal-card.snack { background: var(--tag-bg-snack); }
 .meal-name { font-size: 13px; font-weight: 600; margin-bottom: 6px; }
 .meal-cal { font-size: 18px; font-weight: 700; }
 .meal-ratio { font-size: 12px; color: var(--text-placeholder); }

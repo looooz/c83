@@ -910,8 +910,8 @@ onMounted(() => {
   transition: all 0.3s;
 }
 .recent-item:hover {
-  background: #ecf5ff;
-  border-color: #409eff;
+  background: var(--item-recent-hover-bg);
+  border-color: var(--item-hover-border);
 }
 .recent-name {
   font-size: 13px;
@@ -938,8 +938,8 @@ onMounted(() => {
   transition: all 0.3s;
 }
 .food-item:hover {
-  border-color: #409eff;
-  background: #f5faff;
+  border-color: var(--item-hover-border);
+  background: var(--item-hover-bg);
   box-shadow: var(--shadow-hover);
 }
 .food-info {

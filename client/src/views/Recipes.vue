@@ -614,7 +614,7 @@ onBeforeUnmount(() => {
 
 <style scoped>
 .suggestion-section {
-  background: linear-gradient(135deg, #fafbff 0%, #f0f9ff 100%);
+  background: var(--suggestion-bg);
   transition: background 0.3s;
 }
 
@@ -1131,7 +1131,7 @@ onBeforeUnmount(() => {
   gap: 14px;
   align-items: flex-start;
   padding: 14px;
-  background: linear-gradient(135deg, #fafbff 0%, #f5faff 100%);
+  background: var(--step-bg);
   border-radius: 10px;
   border: 1px solid var(--border-color);
   position: relative;
@@ -1169,8 +1169,8 @@ onBeforeUnmount(() => {
   align-items: center;
   gap: 12px;
   padding: 14px 16px;
-  background: #fffbeb;
-  border: 1px solid #fde68a;
+  background: var(--substitution-bg);
+  border: 1px solid var(--substitution-border);
   border-radius: 10px;
   flex-wrap: wrap;
   transition: all 0.3s;
@@ -1181,10 +1181,10 @@ onBeforeUnmount(() => {
   gap: 6px;
   padding: 6px 12px;
   background: var(--bg-secondary);
-  border: 1px solid #fde68a;
+  border: 1px solid var(--substitution-border);
   border-radius: 20px;
   font-size: 13px;
-  color: #92400e;
+  color: var(--substitution-text);
   font-weight: 500;
 }
 .sub-arrow {
@@ -1195,19 +1195,19 @@ onBeforeUnmount(() => {
   align-items: center;
   gap: 6px;
   padding: 6px 12px;
-  background: #ecfdf5;
-  border: 1px solid #a7f3d0;
+  background: var(--substitution-replace-bg);
+  border: 1px solid var(--substitution-replace-border);
   border-radius: 20px;
   font-size: 13px;
-  color: #065f46;
+  color: var(--substitution-replace-text);
   font-weight: 500;
 }
 .sub-reason {
   width: 100%;
   font-size: 12px;
-  color: #92400e;
+  color: var(--substitution-text);
   padding-top: 8px;
-  border-top: 1px dashed #fde68a;
+  border-top: 1px dashed var(--substitution-border);
   margin-top: 4px;
 }
 
